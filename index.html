@@ -706,6 +706,22 @@
       margin-bottom: 18px;
       display: block;
     }
+
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .modal-gallery img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 3px solid var(--bone-white);
+      box-shadow: 5px 5px 0 var(--punk-red);
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -776,13 +792,30 @@
     <h2 class="section-title">Selected Works // Proyek</h2>
 
     <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">Semua (8)</button>
+      <button class="filter-btn active" data-filter="all">Semua (9)</button>
       <button class="filter-btn" data-filter="fivem">FiveM Systems</button>
-      <button class="filter-btn" data-filter="tools">3D & Web Tools</button>
+      <button class="filter-btn" data-filter="tools">AI, 3D &amp; Web Tools</button>
       <button class="filter-btn" data-filter="assets">3D Assets & UI</button>
     </div>
 
     <div class="project-grid" id="projectGrid">
+      <!-- Project 00: KASAKE // KEAN -->
+      <article class="project-card" data-category="tools">
+        <span class="project-cat">AI Voice Assistant &amp; Desktop HUD</span>
+        <img src="assets/images/kean_hud.jpg" alt="Tampilan Ambient Neural Interface KASAKE // KEAN" class="project-thumb" loading="lazy" />
+        <h3>KASAKE // KEAN — AI VOICE HUD</h3>
+        <p>Asisten suara AI interaktif berbasis web &amp; desktop Windows dengan pengenalan suara real-time, percakapan multi-turn, streaming musik gratis (SoundCloud &amp; YouTube), mini-browser multi-jendela, generator dokumen (XLSX/PPTX/PDF), serta Discord Rich Presence.</p>
+        <div class="tech-stack">
+          <span class="tech-pill">Python / FastAPI</span>
+          <span class="tech-pill">Gemini API</span>
+          <span class="tech-pill">Tailwind CSS</span>
+          <span class="tech-pill">Web Audio / Canvas</span>
+          <span class="tech-pill">yt-dlp</span>
+          <span class="tech-pill">Discord IPC</span>
+        </div>
+        <button type="button" class="card-link card-link-btn" data-modal-open="keanModal">Detail Proyek →</button>
+      </article>
+
       <!-- Project 0: KSK DISNAKER -->
       <article class="project-card" data-category="fivem">
         <span class="project-cat">FiveM Multi-Job System</span>
@@ -840,7 +873,7 @@
           <span class="tech-pill">WebGL / 3D</span>
           <span class="tech-pill">CodeWalker XML</span>
         </div>
-        <a href="https://github.com" target="_blank" class="card-link">Buka Studio →</a>
+        <a href="https://kasakean.github.io/KSK-OUTFIT-STUDIO/" target="_blank" rel="noopener noreferrer" class="card-link">Buka Studio →</a>
       </article>
 
       <!-- Project 3 -->
@@ -853,7 +886,7 @@
           <span class="tech-pill">Sollumz</span>
           <span class="tech-pill">GTA V .YCD</span>
         </div>
-        <a href="https://github.com" target="_blank" class="card-link">Lihat Repository →</a>
+        <a href="https://kasakean.github.io/KSK-ANIMATION-CONVERTER/" target="_blank" rel="noopener noreferrer" class="card-link">Buka Converter →</a>
       </article>
 
       <!-- Project 4 -->
@@ -1116,6 +1149,54 @@
             <li><strong>In-Game Live DevTools (<code>/sempoldev</code>):</strong> Real-time 3D prop offset/rotation &amp; camera calibration with <code>DrawLine</code>/<code>DrawMarker</code> gizmos, <code>F2</code> NUI toggle, debounced <code>dev_config.json</code> sync, and automated <code>config.lua</code> export.</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KASAKE // KEAN DETAIL MODAL -->
+  <div class="modal-backdrop" id="keanModal" aria-hidden="true" role="dialog" aria-labelledby="keanModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="keanModalTitle">KASAKE // KEAN — AI VOICE ASSISTANT &amp; DESKTOP HUD</h3>
+        <div class="modal-controls">
+          <button type="button" class="modal-close" data-modal-close aria-label="Tutup modal">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <img src="assets/images/kean_hud.jpg" alt="KASAKE // KEAN Ambient Neural Interface dengan Audio Visualizer dan Terminal Log" />
+          <img src="assets/images/kean_music.jpg" alt="KASAKE // FREE MUSIC STREAM pop-up player di dalam HUD" />
+        </div>
+
+        <p class="modal-lead">
+          <strong>KASAKE // KEAN — AI Voice Assistant &amp; Desktop HUD</strong><br>
+          Asisten suara pribadi bergaya antarmuka futuristik (<em>Ambient Neural Interface</em>) yang dirancang agar pengguna dapat berinteraksi secara natural lewat suara maupun teks dalam satu jendela aplikasi Windows. Aplikasi berjalan lokal tanpa konfigurasi rumit melalui launcher 1-klik (<code>KEAN.bat</code> / <code>start_kean.pyw</code>).
+        </p>
+
+        <div class="modal-subtitle">Tech Stack</div>
+        <ul class="modal-list">
+          <li><strong>Backend &amp; Runtime:</strong> Python, FastAPI, Uvicorn, <code>yt-dlp</code>, <code>duckduckgo-search</code>, <code>pandas</code>, <code>python-pptx</code>, <code>fpdf</code>, Windows Discord IPC (<code>struct</code> Named Pipe)</li>
+          <li><strong>AI Providers:</strong> Google Gemini API (<code>google-genai</code>), Groq / OpenRouter / OpenAI-compatible REST API</li>
+          <li><strong>Frontend HUD:</strong> HTML5, Tailwind CSS, JavaScript (Web Speech API, Web Audio API, Canvas 2D)</li>
+        </ul>
+
+        <div class="modal-subtitle">Fitur Utama</div>
+        <ul class="modal-list">
+          <li><strong>1. Interaksi Suara &amp; Mode Ngobrol Natural:</strong> Mendukung wake word (<em>"Halo Kean"</em>) maupun <strong>Mode Ngobrol</strong> bebas wake word via perintah suara, dilengkapi <em>Text-to-Speech</em> Bahasa Indonesia serta visualizer spektrum audio real-time 60fps berbasis <strong>Web Audio API</strong> dan <strong>HTML5 Canvas</strong>.</li>
+          <li><strong>2. Otak AI Multi-Provider &amp; Konteks Percakapan:</strong> Menggunakan <strong>Google Gemini API</strong> dengan auto-deteksi model tercepat serta dukungan <strong>AI cadangan</strong> (Groq, OpenRouter, OpenAI) via panel <code>API / LINK</code> di UI, plus memori multi-turn dan jalur cepat lokal (waktu, tanggal, kalkulasi, kendali UI).</li>
+          <li><strong>3. Multi-Pop-Up HUD &amp; Mini Browser:</strong> Membuka banyak jendela pop-up sekaligus yang bisa di-<em>drag</em> dan <em>resize</em> lewat mouse maupun suara (<em>"geser ke kiri"</em>, <em>"perbesar tab"</em>), dilengkapi proxy web lokal (<code>/web/proxy</code>) dan peluncur jendela penuh (<code>/open-browser</code>).</li>
+          <li><strong>4. Pemutar Musik Gratis &amp; Streaming Media:</strong> Pemutar musik bergaya Spotify yang mencari &amp; memutar audio gratis dari <strong>SoundCloud</strong> dan <strong>YouTube</strong> via <code>yt-dlp</code>, lengkap dengan antrean, <em>shuffle</em>, <em>repeat</em>, <em>seek bar</em>, mini-player dock, dan perintah suara.</li>
+          <li><strong>5. Generator Dokumen &amp; Pencarian Web Otomatis:</strong> Menyusun dan mengekspor file <strong>Excel (<code>.xlsx</code>)</strong>, <strong>PowerPoint (<code>.pptx</code>)</strong>, dan <strong>PDF (<code>.pdf</code>)</strong> otomatis dari instruksi suara dengan pratinjau langsung di layar.</li>
+          <li><strong>6. Integrasi Desktop Windows &amp; Discord Rich Presence:</strong> Berjalan senyap di Windows melalui <code>start_kean.pyw</code> (Edge/Chrome App Mode) dengan panel <strong>Terminal Log</strong> real-time di UI serta <strong>Discord Rich Presence</strong> native via Windows Named Pipe IPC (<code>\\.\pipe\discord-ipc-*</code>).</li>
+        </ul>
+
+        <div class="modal-subtitle">Peran &amp; Pencapaian Teknis</div>
+        <ul class="modal-list">
+          <li><strong>Arsitektur Full-Stack Ringan:</strong> Menghubungkan FastAPI backend (<code>server.py</code>) dengan single-file reactive HUD (<code>index.html</code>).</li>
+          <li><strong>Streaming Proxy &amp; Fallback:</strong> Implementasi streaming proxy HTTP dengan dukungan <code>Range</code> requests untuk pemutaran audio/video langsung, fallback HLS (<code>.m3u8</code>), dan multi-provider AI.</li>
+          <li><strong>Native Discord IPC Client:</strong> Membangun klien Discord Rich Presence native menggunakan protokol biner <code>struct</code> di Python tanpa dependensi eksternal.</li>
+        </ul>
       </div>
     </div>
   </div>
