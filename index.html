@@ -686,6 +686,26 @@
       color: #ff6b7a;
       font-weight: bold;
     }
+
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 2px solid var(--bone-white);
+      margin-bottom: 14px;
+      display: block;
+      box-shadow: 4px 4px 0 var(--punk-red);
+    }
+
+    .modal-preview-img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border: 3px solid var(--bone-white);
+      box-shadow: 6px 6px 0 var(--punk-red);
+      margin-bottom: 18px;
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -743,7 +763,7 @@
         </li>
         <li>
           <span>STORE & BRAND</span>
-          <span class="stat-tag">KASAKE STORE</span>
+          <a href="https://kasake.tebex.io/" target="_blank" rel="noopener noreferrer" class="stat-tag" style="text-decoration: none;">KASAKE STORE ↗</a>
         </li>
       </ul>
     </div>
@@ -793,18 +813,20 @@
         <button type="button" class="card-link card-link-btn" data-modal-open="policeModal">Detail Sistem →</button>
       </article>
 
-      <!-- Project 1 -->
+      <!-- Project 1: KSK SEMPOL -->
       <article class="project-card" data-category="fivem">
-        <span class="project-cat">FiveM Gameplay System</span>
-        <h3>KSK SEMPOL & CO-OP JOBS</h3>
-        <p>Sistem pekerjaan multiplayer (solo & party) interaktif dengan kontrol mouse 3D, dukungan rejoin otomatis berbasis CitizenID saat disconnect, dan validasi keamanan server-side.</p>
+        <span class="project-cat">FiveM 3D Interactive Sidejob</span>
+        <img src="assets/images/ksk_sempol.jpg" alt="Preview gameplay 3D mouse-driven cooking ksk_sempol di FiveM" class="project-thumb" loading="lazy" />
+        <h3>KSK SEMPOL // 3D INTERACTIVE JOB</h3>
+        <p>Script <em>sidejob</em> penjual sempol keliling berbasis Qbox, <code>ox_lib</code>, dan <code>ox_target</code> dengan simulasi memasak <strong>3D berbasis pergerakan mouse</strong>, gerobak dorong dinamis, antrean NPC, validasi server-side, dan live DevTools <code>/sempoldev</code>.</p>
         <div class="tech-stack">
-          <span class="tech-pill">Lua</span>
+          <span class="tech-pill">Lua 5.4</span>
           <span class="tech-pill">qbx_core</span>
-          <span class="tech-pill">ox_lib</span>
-          <span class="tech-pill">State Bags</span>
+          <span class="tech-pill">ox_lib / ox_target</span>
+          <span class="tech-pill">3D Mouse Cursor</span>
+          <span class="tech-pill">NUI</span>
         </div>
-        <a href="https://github.com" target="_blank" class="card-link">Detail Proyek →</a>
+        <button type="button" class="card-link card-link-btn" data-modal-open="sempolModal">Detail Proyek (ID / EN) →</button>
       </article>
 
       <!-- Project 2 -->
@@ -844,7 +866,7 @@
           <span class="tech-pill">CSS3</span>
           <span class="tech-pill">UI/UX Design</span>
         </div>
-        <a href="https://github.com" target="_blank" class="card-link">Lihat Showcase →</a>
+        <a href="https://kasake.tebex.io/" target="_blank" rel="noopener noreferrer" class="card-link">Kunjungi Tebex Store →</a>
       </article>
 
       <!-- Project 5 -->
@@ -858,7 +880,7 @@
           <span class="tech-pill">MariaDB</span>
           <span class="tech-pill">ox_inventory</span>
         </div>
-        <a href="https://github.com" target="_blank" class="card-link">Arsitektur Server →</a>
+        <a href="https://discord.gg/ZB9EufCHek" target="_blank" rel="noopener noreferrer" class="card-link">Gabung Discord Sisi Kota →</a>
       </article>
 
       <!-- Project 6 -->
@@ -902,6 +924,8 @@
       <h2>BUTUH KUSTOM SCRIPT, 3D ASSET, ATAU WEB UI?</h2>
       <p>// TERBUKA UNTUK KOLABORASI PROYEK FIVEM, MODDING 3D, DAN DESAIN ANTARMUKA WEB //</p>
       <div class="social-row">
+        <a href="https://kasake.tebex.io/" target="_blank" rel="noopener noreferrer" class="social-btn">Tebex Store</a>
+        <a href="https://discord.gg/ZB9EufCHek" target="_blank" rel="noopener noreferrer" class="social-btn">Discord Sisi Kota</a>
         <a href="https://github.com" target="_blank" class="social-btn">GitHub</a>
         <a href="https://www.youtube.com/@dankasakean" target="_blank" class="social-btn">YouTube (@DanKasakean)</a>
         <a href="mailto:emailkamu@example.com" class="social-btn">Kirim Email</a>
@@ -1029,6 +1053,69 @@
           <li><strong>Arsitektur Modular:</strong> Pemisahan jelas antara <code>config/</code>, <code>shared/</code>, <code>client/</code>, <code>server/</code>, dan <code>html/</code>, sehingga mudah dikelola, dikembangkan, maupun dikonfigurasi per fitur.</li>
           <li><strong>Audit Trail:</strong> Pencatatan otomatis aksi-aksi penting (penangkapan, penyitaan, borgol, pelepasan impound, dll.) ke database MySQL dan Discord Webhook.</li>
         </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- KSK SEMPOL DETAIL MODAL -->
+  <div class="modal-backdrop" id="sempolModal" aria-hidden="true" role="dialog" aria-labelledby="sempolModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="sempolModalTitle">KSK SEMPOL // 3D STREET-FOOD JOB</h3>
+        <div class="modal-controls">
+          <button type="button" class="lang-btn active" data-lang="id">ID</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="modal-close" data-modal-close aria-label="Tutup modal">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <img src="assets/images/ksk_sempol.jpg" alt="Tampilan kamera POV memasak 3D ksk_sempol di atas gerobak" class="modal-preview-img" />
+
+        <!-- BAHASA INDONESIA -->
+        <div class="modal-lang-pane active" data-lang-pane="id">
+          <p class="modal-lead">
+            <strong>ksk_sempol — Interactive 3D Street-Food Job (FiveM / Lua 5.4)</strong><br>
+            Script <em>sidejob</em> penjual sempol keliling interaktif untuk server <strong>FiveM (GTA V)</strong> di atas framework <strong>Qbox (<code>qbx_core</code>)</strong>, <code>ox_lib</code>, dan <code>ox_target</code>. Menghadirkan simulasi memasak <strong>3D berbasis pergerakan mouse (<em>3D Mouse-Driven Cooking</em>)</strong> di atas gerobak dengan prop 3D kustom, antrean pelanggan NPC dinamis, validasi pembayaran server-side, serta in-game live DevTools (<code>/sempoldev</code>).
+          </p>
+
+          <div class="modal-subtitle">Arsitektur &amp; Struktur File</div>
+          <ul class="modal-list">
+            <li><strong><code>fxmanifest.lua</code>:</strong> Manifest resource (<code>cerulean</code>, <code>lua54</code>), integrasi <code>@ox_lib/init.lua</code>, serta registrasi NUI (<code>web/dist/index.html</code>).</li>
+            <li><strong><code>config.lua</code>:</strong> Konfigurasi terpusat berisi 14 model prop 3D kustom, posisi pangkalan, offset/rotasi prop gerobak, parameter memasak, variasi pesanan NPC, dan pengaturan antrean.</li>
+            <li><strong><code>client/main.lua</code>:</strong> Manajemen pangkalan gerobak (NPC &amp; blip), sistem ambil/kembalikan gerobak, mekanik mendorong gerobak (<em>attach</em> ke ped dengan animasi), pembungkusan sempol, dan integrasi <code>ox_target</code>.</li>
+            <li><strong><code>client/cooking_3d.lua</code>:</strong> Mesin simulasi memasak 3D (kamera POV khusus, kontrol kursor 3D dari input mouse <em>frame-rate independent</em>, timer penggorengan, dan sinkronisasi UI NUI).</li>
+            <li><strong><code>client/npc_queue.lua</code>:</strong> Sistem antrean pembeli NPC (<em>spawning</em> berkala, formasi antrean otomatis di depan gerobak, validasi jumlah tusuk, dan animasi serah-terima pesanan).</li>
+            <li><strong><code>client/devtools.lua</code>:</strong> Panel DevTools in-game (<code>/sempoldev</code>) untuk mengatur offset, rotasi prop, posisi kamera, dan parameter gameplay secara <em>real-time</em> dengan preview 3D.</li>
+            <li><strong><code>server/main.lua</code>:</strong> Validasi transaksi pesanan NPC, kalkulasi bayaran + tip, penyimpanan konfigurasi ke <code>dev_config.json</code>, serta generator file <code>config.lua</code> otomatis.</li>
+          </ul>
+
+          <div class="modal-subtitle">Fitur Teknis Unggulan</div>
+          <ul class="modal-list">
+            <li><strong>Simulasi Memasak 3D Berbasis Mouse (<code>cooking_3d.lua</code>):</strong> Proyeksi arah mouse (<code>GetDisabledControlNormal</code>) terhadap vektor kamera dan heading gerobak lengkap dengan efek <em>tilt</em> (pitch/roll) &amp; animasi naik-turun (<code>hoverZ</code> vs <code>pressZ</code>).</li>
+            <li><strong>Alur Memasak Multi-Tahap &amp; Hotkeys:</strong> Pecah telur (<code>crack_egg</code>, 3 ketukan), kocok telur (<code>beat_egg</code>, 6 <em>charge</em> celup), celup adonan (<code>coat_stick</code>), penggorengan &amp; tirisan 5 slot real-time (<code>free_cook</code>: matang 12 dtk, gosong 24 dtk via <code>EnsureFryerMonitorThread</code> tiap 250 ms), hingga bungkus &amp; semprot 3 saus (<code>sambal</code>, <code>kecap</code>, <code>tomat</code>) dengan hotkey <code>[E]</code>, <code>[G]</code>, <code>[Q]</code>, <code>[SPACE]</code>.</li>
+            <li><strong>Mobile Cart &amp; Dynamic NPC Queue:</strong> Dorong dan pasang gerobak di mana saja; antrean hingga <code>maxQueueNPC = 3</code> pembeli otomatis maju saat pesanan selesai dilayani.</li>
+            <li><strong>Keamanan &amp; Reward Server-Side:</strong> <em>Rate-limit</em> minimum 2000 ms (<code>lastServeTime</code>), validasi payload &amp; daftar tusuk <code>Config.NpcOrders</code>, plus bonus tip (<code>perfectSauceTip</code>) jika saus cocok 100% atau pengali <code>0.6x</code> jika meleset.</li>
+            <li><strong>In-Game Live DevTools (<code>/sempoldev</code>):</strong> Preview seluruh prop 3D, garis pandang kamera (<code>DrawLine</code>), marker 3D (<code>DrawMarker</code>), toggle NUI (<code>F2</code>), auto-save <code>dev_config.json</code>, dan ekspor langsung ke <code>config.lua</code>.</li>
+          </ul>
+        </div>
+
+        <!-- ENGLISH VERSION -->
+        <div class="modal-lang-pane" data-lang-pane="en">
+          <p class="modal-lead">
+            <strong>ksk_sempol — Interactive 3D Street-Food Vendor Job (FiveM / Lua)</strong><br>
+            Built an interactive street-food vendor job for FiveM (<strong>Qbox</strong>, <code>ox_lib</code>, <code>ox_target</code>) featuring a custom POV camera and frame-rate independent <strong>3D mouse-driven cooking mechanics</strong>.
+          </p>
+
+          <div class="modal-subtitle">Core Highlights</div>
+          <ul class="modal-list">
+            <li><strong>Frame-Rate Independent 3D Cooking:</strong> Projects mouse movement relative to the camera and cart heading with dynamic pitch/roll tilt and <code>hoverZ</code>/<code>pressZ</code> depth control.</li>
+            <li><strong>Multi-Stage Cooking Loop:</strong> Egg cracking (3 taps), whisking (6 dip charges), dipping, 5-slot real-time frying &amp; draining (ready at 12s, burnt at 24s via 250 ms monitor thread), plastic packing, and zig-zag 3-sauce spraying (<code>[E]</code>, <code>[G]</code>, <code>[Q]</code>, <code>[SPACE]</code>).</li>
+            <li><strong>Mobile Cart &amp; Dynamic NPC Queue:</strong> Portable cart pushing/placement anywhere in the world with automatic NPC customer spawning, queue formation, and handover animations.</li>
+            <li><strong>Server-Side Security &amp; Payout Validation:</strong> 2000 ms anti-spam rate limiting, payload &amp; <code>Config.NpcOrders</code> verification, optional job check, and full payout + <code>perfectSauceTip</code> vs <code>0.6x</code> mismatch multiplier.</li>
+            <li><strong>In-Game Live DevTools (<code>/sempoldev</code>):</strong> Real-time 3D prop offset/rotation &amp; camera calibration with <code>DrawLine</code>/<code>DrawMarker</code> gizmos, <code>F2</code> NUI toggle, debounced <code>dev_config.json</code> sync, and automated <code>config.lua</code> export.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
