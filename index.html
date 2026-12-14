@@ -4,10 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DAN KASAKEAN // SKATEPUNK PORTFOLIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-black: #0b0b0c;
       --surface-dark: #141416;
+      --surface-elevated: #1b1b1f;
       --punk-red: #e6192e;
       --punk-red-dark: #9e0b1a;
       --bone-white: #f5f5f0;
@@ -15,6 +19,9 @@
       --border-thick: 3px solid var(--bone-white);
       --shadow-hard: 6px 6px 0px var(--punk-red);
       --shadow-white: 6px 6px 0px var(--bone-white);
+      --font-display: 'Anton', 'Impact', 'Arial Black', sans-serif;
+      --font-body: 'Space Grotesk', 'Segoe UI', Tahoma, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
     }
 
     * {
@@ -23,21 +30,52 @@
       padding: 0;
     }
 
+    ::selection {
+      background: var(--punk-red);
+      color: var(--bone-white);
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-black);
+      border-left: 2px solid #222;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--punk-red);
+      border: 2px solid var(--bone-white);
+    }
+
     html {
       scroll-behavior: smooth;
       background-color: var(--bg-black);
       color: var(--bone-white);
-      font-family: 'Impact', 'Arial Black', 'Trebuchet MS', sans-serif;
+      font-family: var(--font-display);
     }
 
     body {
       overflow-x: hidden;
-      background-image: 
+      background-image:
+        radial-gradient(circle at 82% 14%, rgba(230, 25, 46, 0.14), transparent 42%),
         radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0),
         radial-gradient(rgba(230, 25, 46, 0.08) 1px, transparent 0);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      background-position: 0 0, 0 0, 12px 12px;
       line-height: 1.5;
+    }
+
+    /* SCROLL PROGRESS BAR */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--punk-red);
+      z-index: 1200;
+      box-shadow: 0 0 10px rgba(230, 25, 46, 0.8);
+      transition: width 0.08s linear;
     }
 
     /* CHECKERBOARD DIVIDER */
@@ -90,7 +128,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: var(--bg-black);
+      background: rgba(11, 11, 12, 0.92);
+      backdrop-filter: blur(8px);
       border-bottom: var(--border-thick);
       padding: 14px 5%;
       display: flex;
@@ -159,17 +198,33 @@
     }
 
     .sticker-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--bone-white);
       color: var(--bg-black);
-      font-family: 'Courier New', Courier, monospace;
-      font-weight: 900;
+      font-family: var(--font-mono);
+      font-weight: 800;
       padding: 6px 14px;
       border: 2px solid var(--punk-red);
       transform: rotate(-2deg);
       margin-bottom: 16px;
       box-shadow: 4px 4px 0 var(--punk-red);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--punk-red);
+      display: inline-block;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
     }
 
     .hero h1 {
@@ -349,23 +404,48 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 7px 7px 0 var(--bone-white);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 22px 22px 0;
+      border-color: transparent var(--punk-red) transparent transparent;
+      opacity: 0.85;
     }
 
     .project-card:hover {
-      transform: translate(-4px, -4px) rotate(-0.5deg);
+      transform: translate(-4px, -4px) rotate(-0.4deg);
       box-shadow: 11px 11px 0 var(--punk-red);
       border-color: var(--punk-red);
+      background: var(--surface-elevated);
+    }
+
+    .project-card.is-revealing {
+      animation: cardFade 0.28s ease forwards;
+    }
+
+    @keyframes cardFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .project-cat {
       align-self: flex-start;
       background: var(--punk-red);
       color: var(--bone-white);
-      font-family: 'Courier New', Courier, monospace;
-      font-weight: 900;
-      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.74rem;
+      letter-spacing: 0.5px;
       padding: 4px 10px;
       margin-bottom: 14px;
       border: 1px solid var(--bone-white);
@@ -373,16 +453,17 @@
     }
 
     .project-card h3 {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       letter-spacing: 1px;
       margin-bottom: 10px;
       color: var(--bone-white);
     }
 
     .project-card p {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: var(--font-body);
       color: #d4d4ce;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
+      line-height: 1.58;
       margin-bottom: 18px;
     }
 
@@ -394,32 +475,48 @@
     }
 
     .tech-pill {
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 0.78rem;
-      font-weight: bold;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
       background: var(--bg-black);
       color: var(--bone-white);
       border: 1px solid var(--muted-gray);
       padding: 3px 8px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .project-card:hover .tech-pill {
+      border-color: rgba(245, 245, 240, 0.55);
     }
 
     .card-link {
-      font-family: 'Courier New', Courier, monospace;
-      font-weight: 900;
+      font-family: var(--font-mono);
+      font-weight: 800;
       color: var(--bg-black);
       background: var(--bone-white);
       text-align: center;
-      padding: 10px;
+      padding: 11px 12px;
       text-decoration: none;
       text-transform: uppercase;
       border: 2px solid var(--bg-black);
-      transition: 0.15s;
+      box-shadow: 3px 3px 0 var(--punk-red);
+      transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
     }
 
     .card-link:hover {
       background: var(--punk-red);
       color: var(--bone-white);
       border-color: var(--bone-white);
+      box-shadow: 4px 4px 0 var(--bone-white);
+      transform: translate(-2px, -2px);
+    }
+
+    .card-link:active,
+    .btn:active,
+    .filter-btn:active,
+    .social-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--bone-white);
     }
 
     /* SKILLS STICKER BOARD */
@@ -551,10 +648,11 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(11, 11, 12, 0.88);
+      background: rgba(11, 11, 12, 0.86);
+      backdrop-filter: blur(6px);
       padding: 24px 16px;
       overflow-y: auto;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
     }
 
@@ -565,17 +663,28 @@
     .modal-box {
       background: var(--surface-dark);
       border: 4px solid var(--bone-white);
-      box-shadow: 10px 10px 0 var(--punk-red);
-      max-width: 860px;
+      box-shadow: 12px 12px 0 var(--punk-red);
+      max-width: 880px;
       width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
       margin: auto;
       position: relative;
+      animation: modalPop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
       background: var(--punk-red);
       border-bottom: 3px solid var(--bone-white);
-      padding: 18px 24px;
+      padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -695,6 +804,11 @@
       margin-bottom: 14px;
       display: block;
       box-shadow: 4px 4px 0 var(--punk-red);
+      transition: transform 0.28s ease;
+    }
+
+    .project-card:hover .project-thumb {
+      transform: scale(1.02);
     }
 
     .modal-preview-img {
@@ -725,6 +839,7 @@
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- TOP RUNNING TAPE -->
   <div class="marquee-wrap">
@@ -747,7 +862,7 @@
   <!-- HERO SECTION -->
   <header class="container hero" id="tentang">
     <div>
-      <div class="sticker-badge">// EST. LAMPUNG, INDONESIA — DIY DEV CREW</div>
+      <div class="sticker-badge"><span class="status-dot"></span> // EST. LAMPUNG, INDONESIA — OPEN FOR CUSTOM DEV</div>
       <h1>BUILD FAST.<br>BREAK LIMITS.<br><span>CODE PUNK.</span></h1>
       <p>
         Halo, saya <strong>Dandung Adi Bujana (Dan Kasakean)</strong> — FiveM Developer, 3D Modder, dan UI/UX Builder. Fokus membangun sistem gameplay berkinerja tinggi (<code>0.00ms</code> resmon), aset 3D kustom GTA V, serta antarmuka web interaktif tanpa bloat.
@@ -1216,8 +1331,11 @@
         const selected = btn.getAttribute('data-filter');
 
         projectCards.forEach(card => {
+          card.classList.remove('is-revealing');
           if (selected === 'all' || card.getAttribute('data-category') === selected) {
             card.style.display = 'flex';
+            void card.offsetWidth;
+            card.classList.add('is-revealing');
           } else {
             card.style.display = 'none';
           }
@@ -1225,10 +1343,19 @@
       });
     });
 
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = pct + '%';
+    }, { passive: true });
+
     function closeModal(modal) {
       if (!modal) return;
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
     }
 
     document.querySelectorAll('[data-modal-open]').forEach(btn => {
@@ -1237,6 +1364,7 @@
         if (!modal) return;
         modal.classList.add('open');
         modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
       });
     });
 
