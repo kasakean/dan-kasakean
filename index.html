@@ -174,7 +174,8 @@
       transition: 0.15s;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.active-nav {
       background: var(--bone-white);
       color: var(--bg-black);
       border-color: var(--punk-red);
@@ -305,6 +306,8 @@
       position: relative;
       transform: rotate(2deg);
       box-shadow: 10px 10px 0 var(--punk-red);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      will-change: transform;
     }
 
     .deck-tape {
@@ -835,6 +838,208 @@
       border: 3px solid var(--bone-white);
       box-shadow: 5px 5px 0 var(--punk-red);
       display: block;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .modal-gallery img:hover,
+    .modal-preview-img:hover {
+      transform: scale(1.02);
+      border-color: var(--punk-red);
+    }
+
+    .modal-preview-img {
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* FILTER TOOLBAR & SEARCH */
+    .filter-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filter-toolbar .filter-bar {
+      margin-bottom: 0;
+    }
+
+    .project-search {
+      background: var(--surface-dark);
+      color: var(--bone-white);
+      border: 2px solid var(--bone-white);
+      padding: 9px 14px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.88rem;
+      min-width: 240px;
+      outline: none;
+      box-shadow: 4px 4px 0 var(--punk-red);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .project-search::placeholder {
+      color: var(--muted-gray);
+    }
+
+    .project-search:focus {
+      border-color: var(--punk-red);
+      box-shadow: 4px 4px 0 var(--bone-white);
+    }
+
+    /* TYPOGRAPHIC BANNER FOR NON-SCREENSHOT CARDS */
+    .card-banner {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 2px solid var(--bone-white);
+      margin-bottom: 14px;
+      box-shadow: 4px 4px 0 var(--punk-red);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          #141416,
+          #141416 12px,
+          #1d1d22 12px,
+          #1d1d22 24px
+        );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-banner-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--punk-red);
+      color: var(--bone-white);
+      padding: 2px 10px;
+      border: 1px solid var(--bone-white);
+      letter-spacing: 1px;
+    }
+
+    .card-banner-title {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      letter-spacing: 2px;
+      color: var(--bone-white);
+      text-shadow: 3px 3px 0 var(--punk-red);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: var(--surface-dark);
+      border: 3px dashed var(--punk-red);
+      padding: 36px 20px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--bone-white);
+      margin-top: 12px;
+    }
+
+    /* FULLSCREEN IMAGE LIGHTBOX */
+    .lightbox-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(5, 5, 6, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 24px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      max-width: 92vw;
+      max-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage img {
+      max-width: 92vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border: 4px solid var(--bone-white);
+      box-shadow: 10px 10px 0 var(--punk-red);
+      background: var(--bg-black);
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--bone-white);
+    }
+
+    .lightbox-btn {
+      background: var(--bg-black);
+      color: var(--bone-white);
+      border: 2px solid var(--bone-white);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--punk-red);
+    }
+
+    .lightbox-btn:hover {
+      background: var(--punk-red);
+    }
+
+    /* BACK TO TOP */
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      background: var(--punk-red);
+      color: var(--bone-white);
+      border: 3px solid var(--bone-white);
+      box-shadow: 4px 4px 0 var(--bg-black);
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--bone-white);
+      color: var(--bg-black);
     }
   </style>
 </head>
@@ -906,11 +1111,14 @@
   <section class="container" id="karya">
     <h2 class="section-title">Selected Works // Proyek</h2>
 
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">Semua (9)</button>
-      <button class="filter-btn" data-filter="fivem">FiveM Systems</button>
-      <button class="filter-btn" data-filter="tools">AI, 3D &amp; Web Tools</button>
-      <button class="filter-btn" data-filter="assets">3D Assets & UI</button>
+    <div class="filter-toolbar">
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Semua (9)</button>
+        <button class="filter-btn" data-filter="fivem">FiveM Systems (4)</button>
+        <button class="filter-btn" data-filter="tools">AI, 3D &amp; Web Tools (3)</button>
+        <button class="filter-btn" data-filter="assets">3D Assets &amp; UI (2)</button>
+      </div>
+      <input type="search" id="projectSearch" class="project-search" placeholder="Cari proyek / tech (mis. Lua, Svelte)..." aria-label="Cari proyek" />
     </div>
 
     <div class="project-grid" id="projectGrid">
@@ -1011,6 +1219,10 @@
       <!-- Project 4 -->
       <article class="project-card" data-category="assets">
         <span class="project-cat">E-Commerce UI Theme</span>
+        <div class="card-banner">
+          <span class="card-banner-tag">WEBSTORE // THEME</span>
+          <span class="card-banner-title">TEBEX // TWIG UI</span>
+        </div>
         <h3>KASAKE STORE TEBEX UI</h3>
         <p>Kustomisasi tema toko digital Tebex bergaya skatepunk merah-hitam-putih dengan tata letak katalog responsif dan identitas visual agresif.</p>
         <div class="tech-stack">
@@ -1024,6 +1236,10 @@
       <!-- Project 5 -->
       <article class="project-card" data-category="fivem">
         <span class="project-cat">Core Server Architecture</span>
+        <div class="card-banner">
+          <span class="card-banner-tag">FIVEM // ROLEPLAY</span>
+          <span class="card-banner-title">SISI KOTA // SUITE</span>
+        </div>
         <h3>SISI KOTA ROLEPLAY SUITE</h3>
         <p>Ekosistem lengkap server FiveM mencakup sistem perbankan multi-akun, garasi VIP & asuransi otomatis, sistem medis cedera tulang, serta minigame interaktif.</p>
         <div class="tech-stack">
@@ -1038,6 +1254,10 @@
       <!-- Project 6 -->
       <article class="project-card" data-category="assets">
         <span class="project-cat">Custom 3D Modeling</span>
+        <div class="card-banner">
+          <span class="card-banner-tag">GTA V // 3D ASSETS</span>
+          <span class="card-banner-title">BLENDER // .YDR</span>
+        </div>
         <h3>CUSTOM PROPS & WEAPON PACK</h3>
         <p>Pembuatan aset 3D orisinal bernuansa lokal dan tematik—mulai dari gerobak jajanan jalanan, properti horor, kendaraan kustom, hingga senjata unik.</p>
         <div class="tech-stack">
@@ -1048,6 +1268,9 @@
         </div>
         <a href="https://github.com" target="_blank" class="card-link">Galeri 3D →</a>
       </article>
+    </div>
+    <div class="empty-state" id="emptyProjects">
+      // TIDAK ADA PROYEK YANG COCOK DENGAN FILTER ATAU PENCARIAN //
     </div>
   </section>
 
@@ -1339,38 +1562,103 @@
     </div>
   </div>
 
+  <!-- FULLSCREEN IMAGE LIGHTBOX -->
+  <div class="lightbox-backdrop" id="imgLightbox" aria-hidden="true" role="dialog" aria-label="Pratinjau Gambar">
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+    <div class="lightbox-bar">
+      <button type="button" class="lightbox-btn" id="lightboxPrev">← Prev</button>
+      <span id="lightboxCounter">1 / 1</span>
+      <span id="lightboxCaption"></span>
+      <button type="button" class="lightbox-btn" id="lightboxNext">Next →</button>
+      <button type="button" class="lightbox-btn" id="lightboxClose">✕ Tutup</button>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas">↑ TOP</button>
+
   <!-- INTERACTIVE FILTER & MODAL SCRIPT -->
   <script>
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
+    const projectSearch = document.getElementById('projectSearch');
+    const emptyProjects = document.getElementById('emptyProjects');
+    let activeCategory = 'all';
+
+    function applyProjectFilters() {
+      const query = (projectSearch.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      projectCards.forEach(card => {
+        const matchesCat = activeCategory === 'all' || card.getAttribute('data-category') === activeCategory;
+        const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+        card.classList.remove('is-revealing');
+
+        if (matchesCat && matchesQuery) {
+          card.style.display = 'flex';
+          void card.offsetWidth;
+          card.classList.add('is-revealing');
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      emptyProjects.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
 
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         filterButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-
-        const selected = btn.getAttribute('data-filter');
-
-        projectCards.forEach(card => {
-          card.classList.remove('is-revealing');
-          if (selected === 'all' || card.getAttribute('data-category') === selected) {
-            card.style.display = 'flex';
-            void card.offsetWidth;
-            card.classList.add('is-revealing');
-          } else {
-            card.style.display = 'none';
-          }
-        });
+        activeCategory = btn.getAttribute('data-filter');
+        applyProjectFilters();
       });
     });
 
+    projectSearch.addEventListener('input', applyProjectFilters);
+
     const scrollProgress = document.getElementById('scrollProgress');
+    const backToTop = document.getElementById('backToTop');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = ['tentang', 'karya', 'skill', 'kontak'].map(id => document.getElementById(id));
+
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       scrollProgress.style.width = pct + '%';
+      backToTop.classList.toggle('visible', scrollTop > 420);
+
+      let currentId = 'tentang';
+      sections.forEach(sec => {
+        if (sec && scrollTop >= sec.offsetTop - 160) {
+          currentId = sec.id;
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active-nav', link.getAttribute('href') === '#' + currentId);
+      });
     }, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const deckCard = document.querySelector('.deck-card');
+    if (deckCard && window.matchMedia('(pointer: fine)').matches) {
+      deckCard.addEventListener('mousemove', (e) => {
+        const rect = deckCard.getBoundingClientRect();
+        const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -6;
+        const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
+        deckCard.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) rotate(1deg)`;
+      });
+      deckCard.addEventListener('mouseleave', () => {
+        deckCard.style.transform = '';
+      });
+    }
 
     function closeModal(modal) {
       if (!modal) return;
@@ -1389,11 +1677,62 @@
       });
     });
 
+    const lightbox = document.getElementById('imgLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    let lightboxImages = [];
+    let lightboxIndex = 0;
+
+    function renderLightbox() {
+      const current = lightboxImages[lightboxIndex];
+      if (!current) return;
+      lightboxImg.src = current.src;
+      lightboxImg.alt = current.alt;
+      lightboxCaption.textContent = current.alt || '';
+      lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+    }
+
+    function openLightbox(images, index) {
+      lightboxImages = images;
+      lightboxIndex = index;
+      renderLightbox();
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('lightboxPrev').addEventListener('click', () => {
+      if (!lightboxImages.length) return;
+      lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+      renderLightbox();
+    });
+
+    document.getElementById('lightboxNext').addEventListener('click', () => {
+      if (!lightboxImages.length) return;
+      lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+      renderLightbox();
+    });
+
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
     document.querySelectorAll('.modal-backdrop').forEach(modal => {
       modal.addEventListener('click', (e) => {
         if (e.target === modal || e.target.hasAttribute('data-modal-close')) {
           closeModal(modal);
         }
+      });
+
+      const imgs = Array.from(modal.querySelectorAll('.modal-gallery img, .modal-preview-img'));
+      imgs.forEach((img, idx) => {
+        img.addEventListener('click', () => openLightbox(imgs, idx));
       });
 
       const langButtons = modal.querySelectorAll('.lang-btn');
@@ -1411,6 +1750,12 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') document.getElementById('lightboxPrev').click();
+        if (e.key === 'ArrowRight') document.getElementById('lightboxNext').click();
+        return;
+      }
       if (e.key === 'Escape') {
         document.querySelectorAll('.modal-backdrop.open').forEach(closeModal);
       }
